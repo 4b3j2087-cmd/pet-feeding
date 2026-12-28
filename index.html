@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>毛孩飲食保衛戰｜每一口都值得關心</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<header class="topbar">
+    <a class="brand" href="#home">
+        <span class="paw">🐾</span> 毛孩飲食保衛戰
+    </a>
+
+    <nav>
+        <a href="#pets">毛孩專區</a>
+        <a href="#feeding">模擬餵食</a>
+        <a href="#dashboard">飲食數據</a>
+        <a href="food-safety.html">危險食物科普</a>
+        <a href="#about">關於專案</a>
+    </nav>
+
+    <button class="menu" id="menu" type="button" aria-label="開啟導覽選單">☰</button>
+</header>
+
+<main>
+
+<!-- 首頁主視覺 -->
+<section class="hero" id="home">
+
+    <div class="hero-copy">
+        <span class="eyebrow">PET CARE · INTERACTIVE EXPERIENCE</span>
+
+        <h1>
+            每一口都值得關心，<br>
+            <em>每一份數據都是愛。</em>
+        </h1>
+
+        <p>
+            成為毛孩的飲食守護者！
+            選擇你的毛孩，體驗定時定量餵食，
+            探索專屬的飲食紀錄。
+        </p>
+
+        <a class="primary" href="#pets">
+            開始守護任務 <span>→</span>
+        </a>
+
+        <div class="hero-tags">
+            <span>♡ 健康守護</span>
+            <span>◉ 智慧餵食</span>
+            <span>▥ 數據紀錄</span>
+        </div>
+    </div>
+
+    <div class="hero-art">
+        <div class="sun"></div>
+        <div class="hero-pet">🐱</div>
+
+        <div class="food-bowl">
+            🥣
+            <span>••••</span>
+        </div>
+
+        <div class="float-card">
+            ✨ 今日守護任務<br>
+            <b>準時吃飯！</b>
+        </div>
+
+        <div class="pawprint">🐾</div>
+    </div>
+
+</section>
+
+<!-- 毛孩選擇區 -->
+<section class="section" id="pets">
+
+    <div class="section-head">
+        <div>
+            <span class="eyebrow">01 / MY PETS</span>
+            <h2>選擇你的毛孩</h2>
+            <p>每一隻毛孩，都有自己的專屬飲食紀錄。</p>
+        </div>
+
+        <span class="pill">點選卡片切換角色</span>
+    </div>
+
+    <div class="pet-grid" id="petGrid"></div>
+
+</section>
+
+<dialog class="food-guide-dialog" id="foodGuideDialog" aria-labelledby="foodGuideTitle">
+    <article class="food-guide-card">
+        <button class="food-guide-close" id="closeFoodGuide" type="button" aria-label="關閉飲食小百科">×</button>
+        <div class="food-guide-pet">
+            <span id="foodGuideEmoji" aria-hidden="true"></span>
+            <div>
+                <small>毛孩飲食小百科</small>
+                <h2 id="foodGuideTitle"></h2>
+            </div>
+        </div>
+        <p class="food-guide-intro" id="foodGuideIntro">以下食物請避免餵食，或特別留意接觸風險：</p>
+        <ul class="food-guide-list" id="foodGuideList"></ul>
+        <p class="food-guide-note">
+            此清單為一般照護參考，並非完整醫療指引。實際風險會因物種、攝取量與個體狀況而異；若不慎誤食，請儘快聯絡獸醫或特寵獸醫，勿自行催吐。
+        </p>
+        <a class="food-guide-link" href="food-safety.html">查看完整危險食物科普 →</a>
+        <button class="primary food-guide-dismiss" id="dismissFoodGuide" type="button">知道了</button>
+    </article>
+</dialog>
+
+<dialog class="food-guide-dialog" id="unsafeFoodConfirmDialog" aria-labelledby="unsafeConfirmTitle">
+    <article class="food-guide-card">
+        <button class="food-guide-close" id="closeUnsafeConfirm" type="button" aria-label="取消餵食">×</button>
+        <div class="food-guide-pet">
+            <span id="unsafeConfirmEmoji" aria-hidden="true">⚠️</span>
+            <div>
+                <small>餵食前提醒</small>
+                <h2 id="unsafeConfirmTitle">這是禁忌食物</h2>
+            </div>
+        </div>
+        <p class="unsafe-confirm-copy" id="unsafeConfirmMessage"></p>
+        <p class="food-guide-note">
+            這是教育用途的互動模擬，不代表真實症狀。若毛孩在現實中誤食，請儘快聯絡獸醫或特寵獸醫。
+        </p>
+        <div class="confirm-actions">
+            <button class="confirm-cancel" id="cancelUnsafeFeed" type="button">暫不餵食</button>
+            <button class="confirm-proceed" id="confirmUnsafeFeed" type="button">我了解，仍要餵食</button>
+        </div>
+    </article>
+</dialog>
+
+<dialog class="food-guide-dialog" id="clearDataDialog" aria-labelledby="clearDataTitle">
+    <article class="food-guide-card">
+        <button class="food-guide-close" id="closeClearData" type="button" aria-label="取消清除數據">×</button>
+        <div class="food-guide-pet">
+            <span aria-hidden="true">🧹</span>
+            <div>
+                <small>數據管理</small>
+                <h2 id="clearDataTitle">確定要清除所有數據嗎？</h2>
+            </div>
+        </div>
+        <p class="unsafe-confirm-copy">
+            此操作會清除餵食紀錄、今日照護任務及毛孩狀態，清除後無法復原。
+        </p>
+        <div class="confirm-actions">
+            <button class="confirm-cancel" id="cancelClearData" type="button">暫不清除</button>
+            <button class="confirm-proceed" id="confirmClearData" type="button">清除全部數據</button>
+        </div>
+    </article>
+</dialog>
+
+<!-- 模擬餵食區 -->
+<section class="feeding-section section" id="feeding">
+
+    <div class="section-head">
+        <div>
+            <span class="eyebrow">02 / FEEDING SIMULATION</span>
+            <h2>準備開飯！</h2>
+            <p>調整餵食設定，開始一場照護任務。</p>
+        </div>
+
+        <span class="pill green-pill">互動模擬體驗</span>
+    </div>
+
+    <div class="feed-layout">
+
+        <!-- 餵食動畫 -->
+        <div class="feed-stage" id="feedStage">
+
+            <div class="stage-label">TAMAGOTCHI · LV.<span id="petLevel">1</span></div>
+
+            <div class="pet-status">
+                <div>
+                    <span>飽足</span>
+                    <div class="meter"><i id="hungerMeter"></i></div>
+                    <b id="hungerValue">35</b>
+                </div>
+                <div>
+                    <span>心情</span>
+                    <div class="meter mood"><i id="moodMeter"></i></div>
+                    <b id="moodValue">70</b>
+                </div>
+                <div>
+                    <span>健康</span>
+                    <div class="meter health"><i id="healthMeter"></i></div>
+                    <b id="healthValue">100</b>
+                </div>
+            </div>
+
+            <div class="stage-pet" id="stagePet">🐱</div>
+            <span class="toy-ball" aria-hidden="true"></span>
+            <span class="sleep-z" aria-hidden="true">Zzz</span>
+
+            <div class="machine">
+                <div class="machine-top">SMART FEEDER</div>
+
+                <div class="machine-window">
+                    ● ● ●<br>
+                    <small>FOOD</small>
+                </div>
+
+                <div class="machine-spout"></div>
+            </div>
+
+            <div class="bowl" id="bowl">
+                🥣
+                <div class="kibble" id="kibble">● ● ●</div>
+            </div>
+
+            <div class="play-actions" aria-label="陪毛孩互動">
+                <button type="button" data-action="pet">♡ 摸摸</button>
+                <button type="button" data-action="play">◉ 玩球</button>
+                <button type="button" data-action="walk">➜ 散步</button>
+            </div>
+
+            <div class="stage-message" id="stageMessage">
+                毛孩正在期待美味的一餐！
+            </div>
+
+        </div>
+
+        <!-- 餵食設定 -->
+        <div class="feed-controls">
+
+            <div class="selected-pet">
+                <span id="selectedEmoji">🐱</span>
+
+                <div>
+                    <small>目前照護毛孩</small>
+                    <b id="selectedName">咪咪</b>
+                </div>
+
+                <span class="status">● 準備中</span>
+            </div>
+
+            <div class="care-missions">
+                <div class="care-head">
+                    <div>
+                        <small>今日照護任務</small>
+                        <b><span id="missionDone">0</span>/3 完成</b>
+                    </div>
+                    <span class="care-progress"><i id="missionProgress"></i></span>
+                </div>
+                <div class="care-actions">
+                    <button type="button" data-care="brush" aria-label="幫毛孩梳毛">
+                        <span>🪮</span><b>梳毛</b>
+                    </button>
+                    <button type="button" data-care="drink" aria-label="幫毛孩補充水分">
+                        <span>💧</span><b>喝水</b>
+                    </button>
+                    <button type="button" data-care="rest" aria-label="陪毛孩休息">
+                        <span>🌙</span><b>休息</b>
+                    </button>
+                </div>
+            </div>
+
+            <label for="feedTime">餵食時間</label>
+            <input type="time" id="feedTime" value="08:00">
+
+            <label for="foodType">食物種類</label>
+            <select id="foodType">
+                <optgroup label="一般模擬食物">
+                    <option value="乾飼料">乾飼料</option>
+                    <option value="濕食罐頭">濕食罐頭</option>
+                    <option value="飼料顆粒">飼料顆粒</option>
+                    <option value="蔬菜">蔬菜</option>
+                    <option value="水果">水果</option>
+                    <option value="種子堅果">種子堅果</option>
+                    <option value="昆蟲蛋白">昆蟲蛋白</option>
+                    <option value="高纖牧草">高纖牧草</option>
+                    <option value="魚飼料">魚飼料</option>
+                </optgroup>
+                <optgroup label="禁忌食物（互動體驗）" id="unsafeFoodOptions"></optgroup>
+            </select>
+            <p class="food-warning" id="foodWarning" role="status" aria-live="polite"></p>
+            <p class="note">＊禁忌食物會依目前選擇的毛孩判斷；一般模擬食物也不代表適合所有物種。</p>
+
+            <div class="amount-head">
+                <label for="amount">餵食份量</label>
+                <b><span id="amountValue">40</span> g</b>
+            </div>
+
+            <input
+                type="range"
+                min="10"
+                max="100"
+                step="5"
+                value="40"
+                id="amount"
+            >
+
+            <div class="range-label">
+                <span>10g</span>
+                <span>100g</span>
+            </div>
+
+            <div class="amount-presets">
+                <button type="button" data-amount="25">25g</button>
+                <button type="button" data-amount="40" class="chosen">40g</button>
+                <button type="button" data-amount="60">60g</button>
+                <button type="button" data-amount="80">80g</button>
+            </div>
+
+            <button class="primary feed-button" id="feedBtn" type="button">
+                🥣 開始餵食
+            </button>
+
+            <div class="history-actions" aria-label="操作記錄">
+                <button type="button" id="undoBtn" disabled>← 上一步</button>
+                <button type="button" id="redoBtn" disabled>下一步 →</button>
+            </div>
+
+            <p class="note">
+                ＊此網站為互動模擬，數據僅供體驗與教育參考。
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- 飲食數據區 -->
+<section class="section dashboard" id="dashboard">
+
+    <div class="section-head">
+
+        <div>
+            <span class="eyebrow">03 / DIET DASHBOARD</span>
+            <h2><span id="dashName">咪咪</span>的飲食數據</h2>
+            <p>每日隨機產生模擬紀錄，互動餵食也會同步更新。</p>
+        </div>
+
+        <div class="dashboard-tools">
+            <div class="date-box">
+                📅
+                <input type="date" id="dateFilter">
+            </div>
+            <button type="button" class="clear-data-button" id="clearDataBtn">🧹 清除數據</button>
+        </div>
+
+    </div>
+
+    <!-- 數據統計卡片 -->
+    <div class="stats-grid">
+
+        <article class="stat-card">
+            <span>今日餵食總量</span>
+            <strong>
+                <span id="totalFed">0</span>
+                <small> g</small>
+            </strong>
+            <div class="stat-icon orange">🥣</div>
+        </article>
+
+        <article class="stat-card">
+            <span>實際進食量</span>
+            <strong>
+                <span id="totalEaten">0</span>
+                <small> g</small>
+            </strong>
+            <div class="stat-icon green">🐾</div>
+        </article>
+
+        <article class="stat-card">
+            <span>剩餘飼料量</span>
+            <strong>
+                <span id="totalLeft">0</span>
+                <small> g</small>
+            </strong>
+            <div class="stat-icon yellow">🍪</div>
+        </article>
+
+        <article class="stat-card">
+            <span>今日餵食次數</span>
+            <strong>
+                <span id="feedCount">0</span>
+                <small> 次</small>
+            </strong>
+            <div class="stat-icon mint">♡</div>
+        </article>
+
+    </div>
+
+    <!-- 圖表 -->
+    <div class="charts-grid">
+
+        <article class="chart-card">
+            <div class="chart-title">
+                <h3>近七日進食趨勢</h3>
+                <span>WEEKLY OVERVIEW</span>
+            </div>
+
+            <canvas id="trendChart"></canvas>
+        </article>
+
+        <article class="chart-card">
+            <div class="chart-title">
+                <h3>今日飲食比例</h3>
+                <span>DAILY INTAKE</span>
+            </div>
+
+            <canvas id="pieChart"></canvas>
+
+            <div class="legend">
+                <span><i class="dot eaten"></i>實際進食</span>
+                <span><i class="dot left"></i>剩餘飼料</span>
+            </div>
+        </article>
+
+    </div>
+
+    <!-- 餵食歷史紀錄 -->
+    <article class="history-card">
+
+        <div class="chart-title">
+            <h3>餵食歷史紀錄</h3>
+            <span>FEEDING HISTORY</span>
+        </div>
+
+        <div id="historyList" class="history-list"></div>
+
+    </article>
+
+</section>
+
+<!-- 專案介紹 -->
+<section class="about section" id="about">
+
+    <div>
+        <span class="eyebrow">OUR CONCEPT</span>
+
+        <h2>
+            適當的餵食<br>
+            陪伴傳遞愛。
+        </h2>
+    </div>
+
+    <p>
+        「毛孩飲食保衛戰」以互動餵食、數據管理、健康守護為核心，
+        透過模擬餵食與專屬飲食數據，
+        讓使用者認識毛孩的日常飲食照護。
+        數據為模擬紀錄，不作為醫療診斷。
+    </p>
+
+</section>
+
+</main>
+
+<footer>
+    <span>🐾 毛孩飲食保衛戰</span>
+    <span>每一口都值得關心，每一份數據都是愛的紀錄。 <a href="food-safety.html">查看危險食物科普 →</a></span>
+</footer>
+
+<div class="feed-toast" id="feedToast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
